@@ -1,0 +1,208 @@
+/* Сброс базовых стилей */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-surface: #ffffff;
+  --color-background: #f5f7fa;
+  --color-border: #d9dee3;
+  --color-text: #1f2933;
+  --color-text-muted: #64748b;
+  --color-text-inverted: #ffffff;
+
+  --spacing-unit: 8px;
+  --space-1: var(--spacing-unit);
+  --space-2: calc(var(--spacing-unit) * 2);
+  --space-3: calc(var(--spacing-unit) * 3);
+  --space-4: calc(var(--spacing-unit) * 4);
+  --control-padding: calc(var(--spacing-unit) * 1.5);
+  --radius-base: 8px;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.5;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.app-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.app-footer {
+  padding: var(--space-3);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.login-form,
+.profile-card {
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.login-form h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.login-form label {
+  color: var(--color-text-muted);
+}
+
+.login-form input:not([type="checkbox"]) {
+  padding: var(--control-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color 0.2s;
+}
+
+.login-form input:not([type="checkbox"]):focus {
+  border-color: var(--color-primary);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.login-form button {
+  padding: var(--control-padding);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverted);
+  border: none;
+  border-radius: var(--radius-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-form button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.profile-avatar {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-avatar img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+  border-radius: 10%;
+}
+
+.profile-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-field:not(:last-child) {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-field__label {
+  margin-bottom: calc(var(--space-1) / 2);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.profile-field__value {
+  font-weight: 500;
+}
+
+@media (min-width: 600px) {
+  .profile-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .profile-avatar {
+    justify-content: flex-start;
+    align-self: flex-start;
+  }
+
+  .profile-fields {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .profile-avatar img {
+    width: 180px;
+    height: 180px;
+  }
+}
